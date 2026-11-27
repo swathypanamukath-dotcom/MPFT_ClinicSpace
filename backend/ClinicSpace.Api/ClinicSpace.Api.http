@@ -1,0 +1,65 @@
+@api = http://localhost:5080
+
+### Health check (no sign-in needed, expect 200)
+GET {{api}}/api/health
+
+### Not signed in (expect 401) - proves endpoints are protected
+GET {{api}}/api/locations/regions
+
+### Wrong password (expect 401 with a general message)
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "riley.green@example.nhs.uk", "password": "wrong" }
+
+### Sign in as a requester (expect 200 with name, email and role)
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "riley.green@example.nhs.uk", "password": "Password123!" }
+
+### Sign in as an admin (expect 200)
+POST {{api}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "pat.jones@example.nhs.uk", "password": "AdminPass!23" }
+
+###
+# The requests below need the sign-in cookie. If your editor does not keep
+# cookies between requests they return 401; that is expected. They are
+# covered by the automated tests and will be exercised through the React app.
+
+### Who am I?
+GET {{api}}/api/auth/me
+
+### Regions
+GET {{api}}/api/locations/regions
+
+### Create a request (as requester)
+POST {{api}}/api/requests
+Content-Type: application/json
+
+{
+  "costCode": "CC-1234",
+  "budgetHolderName": "Jo Smith",
+  "budgetHolderEmail": "jo.smith@example.nhs.uk",
+  "buildingId": 1,
+  "startDateTime": "2027-01-15T09:00",
+  "endDateTime": "2027-01-15T12:00",
+  "sinkRequired": true,
+  "clinicalCouchRequired": false,
+  "additionalRequirements": "Wheelchair access needed",
+  "termsAccepted": true
+}
+
+### My requests (as requester)
+GET {{api}}/api/requests/mine
+
+### All requests (as admin), optionally ?status=Submitted
+GET {{api}}/api/admin/requests
+
+### Accept request 1 (as admin)
+POST {{api}}/api/admin/requests/1/decision
+Content-Type: application/json
+
+{ "decision": "Accept", "notes": "Room booked." }

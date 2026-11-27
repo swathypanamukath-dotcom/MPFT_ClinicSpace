@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="backend/ClinicSpace.Api/ClinicSpace.Api.csproj" />
+  <Project Path="tests/ClinicSpace.Api.Tests/ClinicSpace.Api.Tests.csproj" />
+</Solution>

@@ -1,0 +1,310 @@
+{
+  "locations": [
+    {
+      "region": "Staffordshire",
+      "site": "Stafford Community Health Hub",
+      "building": "Alder House"
+    },
+    {
+      "region": "Staffordshire",
+      "site": "Stafford Community Health Hub",
+      "building": "Birch House"
+    },
+    {
+      "region": "Staffordshire",
+      "site": "Cannock Wellbeing Campus",
+      "building": "Cedar House"
+    },
+    {
+      "region": "Staffordshire",
+      "site": "Cannock Wellbeing Campus",
+      "building": "Hawthorn House"
+    },
+    {
+      "region": "Shropshire",
+      "site": "Shrewsbury Integrated Care Centre",
+      "building": "Rowan House"
+    },
+    {
+      "region": "Shropshire",
+      "site": "Shrewsbury Integrated Care Centre",
+      "building": "Willow House"
+    },
+    {
+      "region": "Shropshire",
+      "site": "Oswestry Community Clinic",
+      "building": "Sycamore House"
+    },
+    {
+      "region": "Shropshire",
+      "site": "Oswestry Community Clinic",
+      "building": "Beech House"
+    },
+    {
+      "region": "West Midlands",
+      "site": "Birmingham South Health Centre",
+      "building": "Chestnut House"
+    },
+    {
+      "region": "West Midlands",
+      "site": "Birmingham South Health Centre",
+      "building": "Linden House"
+    },
+    {
+      "region": "West Midlands",
+      "site": "Dudley Community Hospital Site",
+      "building": "Maple House"
+    },
+    {
+      "region": "West Midlands",
+      "site": "Dudley Community Hospital Site",
+      "building": "Oak House"
+    },
+    {
+      "region": "Worcestershire",
+      "site": "Worcester Riverside Clinic",
+      "building": "Ash House"
+    },
+    {
+      "region": "Worcestershire",
+      "site": "Worcester Riverside Clinic",
+      "building": "Elm House"
+    },
+    {
+      "region": "Worcestershire",
+      "site": "Redditch Health & Wellbeing Centre",
+      "building": "Juniper House"
+    },
+    {
+      "region": "Worcestershire",
+      "site": "Redditch Health & Wellbeing Centre",
+      "building": "Yew House"
+    },
+    {
+      "region": "Warwickshire",
+      "site": "Nuneaton Wellbeing Hub",
+      "building": "Hazel House"
+    },
+    {
+      "region": "Warwickshire",
+      "site": "Nuneaton Wellbeing Hub",
+      "building": "Ivy House"
+    },
+    {
+      "region": "Warwickshire",
+      "site": "Leamington Spa Community Clinic",
+      "building": "Heather House"
+    },
+    {
+      "region": "Warwickshire",
+      "site": "Leamington Spa Community Clinic",
+      "building": "Bracken House"
+    },
+    {
+      "region": "Derbyshire",
+      "site": "Derby City Health Hub",
+      "building": "Fern House"
+    },
+    {
+      "region": "Derbyshire",
+      "site": "Derby City Health Hub",
+      "building": "Meadow House"
+    },
+    {
+      "region": "Derbyshire",
+      "site": "Chesterfield Community Clinic",
+      "building": "Brook House"
+    },
+    {
+      "region": "Derbyshire",
+      "site": "Chesterfield Community Clinic",
+      "building": "Riverside House"
+    },
+    {
+      "region": "Nottinghamshire",
+      "site": "Nottingham North Community Centre",
+      "building": "Hilltop House"
+    },
+    {
+      "region": "Nottinghamshire",
+      "site": "Nottingham North Community Centre",
+      "building": "Parkview House"
+    },
+    {
+      "region": "Nottinghamshire",
+      "site": "Mansfield Health Hub",
+      "building": "Orchard House"
+    },
+    {
+      "region": "Nottinghamshire",
+      "site": "Mansfield Health Hub",
+      "building": "Rosewood House"
+    },
+    {
+      "region": "Leicestershire",
+      "site": "Leicester Central Clinic",
+      "building": "Stonebridge House"
+    },
+    {
+      "region": "Leicestershire",
+      "site": "Leicester Central Clinic",
+      "building": "Kingsgate House"
+    },
+    {
+      "region": "Leicestershire",
+      "site": "Loughborough Health Campus",
+      "building": "Queensgate House"
+    },
+    {
+      "region": "Leicestershire",
+      "site": "Loughborough Health Campus",
+      "building": "Regent House"
+    },
+    {
+      "region": "Northamptonshire",
+      "site": "Northampton East Clinic",
+      "building": "Victoria House"
+    },
+    {
+      "region": "Northamptonshire",
+      "site": "Northampton East Clinic",
+      "building": "Churchill House"
+    },
+    {
+      "region": "Northamptonshire",
+      "site": "Kettering Community Health Hub",
+      "building": "Cavendish House"
+    },
+    {
+      "region": "Northamptonshire",
+      "site": "Kettering Community Health Hub",
+      "building": "Lichfield House"
+    },
+    {
+      "region": "Lincolnshire",
+      "site": "Lincoln City Clinic",
+      "building": "Tamworth House"
+    },
+    {
+      "region": "Lincolnshire",
+      "site": "Lincoln City Clinic",
+      "building": "Trent House"
+    },
+    {
+      "region": "Lincolnshire",
+      "site": "Boston Community Health Centre",
+      "building": "Severn House"
+    },
+    {
+      "region": "Lincolnshire",
+      "site": "Boston Community Health Centre",
+      "building": "Avon House"
+    },
+    {
+      "region": "Herefordshire",
+      "site": "Hereford Community Clinic",
+      "building": "Meridian House"
+    },
+    {
+      "region": "Herefordshire",
+      "site": "Hereford Community Clinic",
+      "building": "Northgate House"
+    },
+    {
+      "region": "Herefordshire",
+      "site": "Ross-on-Wye Health Hub",
+      "building": "Southgate House"
+    },
+    {
+      "region": "Herefordshire",
+      "site": "Ross-on-Wye Health Hub",
+      "building": "Westfield House"
+    }
+  ],
+  "users": [
+    {
+      "name": "Pat Jones",
+      "email": "pat.jones@example.nhs.uk",
+      "role": "Admin",
+      "password": "AdminPass!23"
+    },
+    {
+      "name": "Aman Singh",
+      "email": "aman.singh@example.nhs.uk",
+      "role": "Admin",
+      "password": "AdminPass!23"
+    },
+    {
+      "name": "Sam Taylor",
+      "email": "sam.taylor@example.nhs.uk",
+      "role": "Admin",
+      "password": "AdminPass!23"
+    },
+    {
+      "name": "Jordan Brown",
+      "email": "jordan.brown@example.nhs.uk",
+      "role": "Admin",
+      "password": "AdminPass!23"
+    },
+    {
+      "name": "Riley Green",
+      "email": "riley.green@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    },
+    {
+      "name": "Alex Evans",
+      "email": "alex.evans@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    },
+    {
+      "name": "Morgan Wood",
+      "email": "morgan.wood@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    },
+    {
+      "name": "Sara Khan",
+      "email": "sara.khan@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    },
+    {
+      "name": "Jamie Clarke",
+      "email": "jamie.clarke@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    },
+    {
+      "name": "Lee Wilson",
+      "email": "lee.wilson@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    },
+    {
+      "name": "Casey Hughes",
+      "email": "casey.hughes@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    },
+    {
+      "name": "Taylor Patel",
+      "email": "taylor.patel@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    },
+    {
+      "name": "Drew Cooper",
+      "email": "drew.cooper@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    },
+    {
+      "name": "Kai Morris",
+      "email": "kai.morris@example.nhs.uk",
+      "role": "Requester",
+      "password": "Password123!"
+    }
+  ]
+}
