@@ -4,7 +4,7 @@ A small internal web application that lets staff request clinical space, and let
 
 Built as the practical exercise for the Band 6 Applications Developer role at Midlands Partnership University NHS Foundation Trust.
 
-> **Status:** work in progress. Stage 1 (data model, seed data, location API) and stage 2 (sign-in, request API, validation, email, automated tests) are complete. Sections marked _To be completed_ will be filled in as later stages are delivered.
+> **Status:** work in progress. The API, automated tests and React front end are complete; screenshots and final checks are still to do. Sections marked _To be completed_ will be filled in as later stages are delivered.
 
 ---
 
@@ -15,7 +15,9 @@ Built as the practical exercise for the Band 6 Applications Developer role at Mi
 | API | ASP.NET Core Web API (.NET 10, C#) | Matches the Trust's core stack; .NET 10 is the current LTS release |
 | Data access | Entity Framework Core 10 | Code-first migrations keep the schema in source control |
 | Database | SQL Server (LocalDB for development) | Matches the Trust's stack; LocalDB needs no separate server install |
-| Front end | React + TypeScript | _To be completed_ |
+| Front end | React 19 + TypeScript, built with Vite | Matches the Trust's stack; TypeScript catches mistakes in API data shapes at build time |
+| Styling | Tailwind CSS | Matches the Trust's stack; NHS blue used for familiarity |
+| Routing | React Router | Separate pages and links for each screen, with role-based guards |
 | Tests | xUnit with in-memory SQLite | Fast, needs no installed database, but still a real relational engine (constraints and bulk updates behave as they would on SQL Server) |
 
 ---
@@ -26,7 +28,7 @@ Built as the practical exercise for the Band 6 Applications Developer role at Mi
 - Visual Studio 2026 (ASP.NET and web development workload), or the .NET 10 SDK (`dotnet --list-sdks`)
 - SQL Server Express LocalDB (`sqllocaldb info` should list `MSSQLLocalDB`)
 - EF Core CLI: `dotnet tool install --global dotnet-ef`
-- Node.js LTS (for the front end) — _to be completed_
+- Node.js LTS (`node --version`) for the front end
 
 ### API
 ```powershell
@@ -40,7 +42,20 @@ The API runs at `http://localhost:5080`. `ClinicSpace.Api.http` contains ready-m
 In Visual Studio, open `ClinicSpace.slnx` from the top folder to load both the API and the test project.
 
 ### Front end
-_To be completed._
+With the API running, open a second terminal:
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Then open **http://localhost:5173** and sign in with one of the test accounts below.
+
+In development, Vite forwards every `/api` call to the API on port 5080 (see `frontend/vite.config.ts`). The browser sees a single address, so the sign-in cookie works without any CORS set-up.
+
+To check the TypeScript and build a production version: `npm run build`.
+
+> On Windows, if `npm` reports that running scripts is disabled, run
+> `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned` once, or use `npm.cmd` instead of `npm`.
 
 ---
 
@@ -124,6 +139,26 @@ The decision is saved before the email is sent. If the email fails, the error is
 - **DTOs** (`Contracts/`) are separate from database entities, so internal fields such as the password hash are never returned.
 - **Email** (`Email/`) sits behind an `IEmailSender` interface, so the file and SMTP senders can be swapped by configuration, and a fake sender is used in tests.
 
+### Front end
+- **Pages:** Sign in · My requests · New request · Request details · All requests (admin). The request details page shows the Accept/Reject panel to admins while a request is Submitted.
+- **Role-based navigation and route guards:** each role sees only its own menu items, and pages for the other role redirect away. This is for usability only; the API enforces the same rules.
+- **Session:** the sign-in cookie cannot be read by JavaScript, so on load the app asks `/api/auth/me` who is signed in. If any call returns 401 (for example, the session expired), the app returns to the sign-in page.
+- **Dependent dropdowns:** choosing a region loads its sites; choosing a site loads its buildings. Changing an earlier choice clears the later ones, so an invalid combination cannot be submitted.
+- **Validation in two places:** the form checks the same rules as the API for instant feedback, but the API's answer is final. Errors from the API are shown beside the matching field.
+- **Admin list:** filter by status (defaults to *Awaiting decision*, the admin's main job), held in the URL so it survives a refresh; plus a quick search by requester, location or reference.
+- **Two admins at once:** if another admin has already decided a request, the app shows the message from the API and reloads the latest version.
+- **Dates:** requested times are UK local times; audit timestamps from the API are UTC and are converted to the user's local time for display.
+- **Code structure:** `api/` (typed API client and error handling), `auth/` (signed-in user and route guards), `components/` (shared layout, table and form pieces), `pages/` (one file per screen).
+
+### Accessibility
+Built with the NHS service manual and WCAG 2.2 AA in mind:
+- every input has a visible label; hints and errors are linked with `aria-describedby`, and invalid fields are marked with `aria-invalid`
+- on a failed submit, an error summary at the top receives focus and links to each field
+- Yes/No choices are grouped radio buttons with a legend, with neither pre-selected
+- status is shown as text as well as colour
+- a "Skip to main content" link and a clear, high-contrast focus outline for keyboard users
+- semantic HTML: headings, a table with column headers, a labelled navigation landmark
+
 ### API endpoints
 
 | Method | Route | Who | Purpose |
@@ -152,6 +187,8 @@ Errors use the standard Problem Details JSON format: 400 for validation errors (
 ### Trade-offs
 - **Cookie sign-in rather than JWT tokens.** The React app and API share one origin, so an HttpOnly cookie is simpler and keeps the session out of reach of JavaScript. JWTs would suit a mobile app or several separate APIs better.
 - **Simple username/password instead of Microsoft Entra ID**, as the exercise asks. In a live service, sign-in would move to Entra ID and roles would come from Entra groups.
+- **React state and `fetch` rather than extra libraries** (such as React Query or a form library). Fewer dependencies for a small app; a larger app would benefit from them.
+- **No front-end automated tests.** The business rules are tested in the API, where they are enforced. Component tests (Vitest and React Testing Library) would be the next addition.
 - **No double-booking check.** Requests are reviewed by an admin, who decides whether the space is available. Checking for overlapping accepted bookings would be a natural next step.
 - **Minimal API endpoints rather than MVC controllers.** Less boilerplate for a small API; controllers would be reasonable for a larger one.
 

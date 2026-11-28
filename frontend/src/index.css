@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* NHS identity colours */
+@theme {
+  --color-nhs-blue: #005eb8;
+  --color-nhs-dark-blue: #003087;
+  --color-nhs-yellow: #ffeb3b;
+}
+
+/* Clear, high-contrast keyboard focus, in the style of the NHS design system */
+:focus-visible {
+  outline: 3px solid var(--color-nhs-yellow);
+  outline-offset: 0;
+  box-shadow: 0 4px 0 #212b32;
+}
