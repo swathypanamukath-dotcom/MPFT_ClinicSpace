@@ -4,7 +4,11 @@ A small internal web application that lets staff request clinical space, and let
 
 Built as the practical exercise for the Band 6 Applications Developer role at Midlands Partnership University NHS Foundation Trust.
 
-> **Status:** work in progress. The API, automated tests and React front end are complete; screenshots and final checks are still to do. Sections marked _To be completed_ will be filled in as later stages are delivered.
+## Quick start
+
+1. Start the API: open `ClinicSpace.slnx` in Visual Studio 2026 and press F5 (or `cd backend\ClinicSpace.Api` then `dotnet run`). The database is created and seeded automatically.
+2. Start the front end: `cd frontend`, `npm install`, `npm run dev`.
+3. Open http://localhost:5173 and sign in as `riley.green@example.nhs.uk` / `Password123!` (requester) or `pat.jones@example.nhs.uk` / `AdminPass!23` (admin). Sections marked _To be completed_ will be filled in as later stages are delivered.
 
 ---
 
@@ -159,6 +163,8 @@ Built with the NHS service manual and WCAG 2.2 AA in mind:
 - a "Skip to main content" link and a clear, high-contrast focus outline for keyboard users
 - semantic HTML: headings, a table with column headers, a labelled navigation landmark
 
+**Checked with Lighthouse** (Microsoft Edge DevTools): accessibility score **100/100** on My Requests and the New request form. Performance was measured against the development server, which is deliberately unoptimised; a production build (`npm run build`) is minified and bundled. Automated tools find only some accessibility issues, so a live service would also need manual testing with a screen reader and keyboard-only use.
+
 ### API endpoints
 
 | Method | Route | Who | Purpose |
@@ -218,9 +224,64 @@ In a live service, this kind of check would run automatically in the CI/CD pipel
 ---
 
 ## Use of AI-assisted development tools
-_To be completed._ (Summary of where AI assisted and how its output was reviewed, tested and adapted.)
+
+I used AI assistant during this exercise, working in a human-in-the-loop way: AI proposed, I reviewed, ran, tested and decided.
+
+**Where it helped**
+- Drafting the initial code for the data model, API, automated tests and React screens, which I then built and ran in stages.
+- Solving the debugging errors during the build.
+
+**How I checked and adapted the output**
+- Built and ran each stage locally before moving on, rather than accepting code in one large piece.
+- Ran the 25 automated tests, and manually tested every user journey for both roles, including error cases (empty form, invalid values, wrong password, rejecting without a reason).
+- Found and fixed issues through testing: a malformed request returned 500 instead of 400 (traced through the log using the trace ID), and a request in the `.http` test file was malformed.
+- Acted on a NuGet security warning by pinning a patched package version.
+- Reviewed each file so I can explain the code, and confirmed design decisions and assumptions (for example, requiring a reason when rejecting) before keeping them.
+
+**Information governance:** only the dummy data supplied with the exercise was shared with the AI tool. No real patient, staff or Trust data was used.
 
 ---
 
 ## Screenshots
-_To be completed._ (Login, creating a request, My Requests, admin review and accept/reject, email notification.)
+
+### Sign in
+![Sign-in page](docs/screenshots/01-login.jpeg)
+
+### Creating a request
+Validation when the form is submitted incomplete: an error summary links to each field, and keyboard focus moves to it.
+
+![Form validation errors](docs/screenshots/02-error-form.jpeg)
+
+A completed request form, with Region → Site → Building selections.
+
+![Completed request form](docs/screenshots/03-new-request.jpeg)
+
+### My Requests and request statuses
+After submitting, the request appears in My Requests with a confirmation message.
+
+![My Requests showing Submitted, Accepted and Rejected](docs/screenshots/04-my-requests.jpeg)
+
+The requester can see the decision and the administrator's reason.
+
+![Rejected request seen by the requester](docs/screenshots/05-request-detail.jpeg)
+
+### Administrator view, accept and reject
+![All requests with status filter and search](docs/screenshots/06-admin-list.jpeg)
+
+![Admin reviewing a submitted request](docs/screenshots/07-admin-review.jpeg)
+
+![Request accepted, decision recorded and email sent](docs/screenshots/07b-admin-accepted.jpeg)
+
+### Email notification (development file output)
+![Generated acceptance email](docs/screenshots/08-email.png)
+
+### Automated tests
+![25 tests passing](docs/screenshots/09-tests.png)
+
+### Accessibility check (Lighthouse)
+![Lighthouse accessibility 100 on the New request form](docs/screenshots/10-lighthouse-new-request.png)
+
+![Lighthouse accessibility 100 on My Requests](docs/screenshots/10-lighthouse-my-requests.png)
+
+### API start-up (database created and seeded automatically)
+![API console showing seed complete](docs/screenshots/11-api-running.png)
