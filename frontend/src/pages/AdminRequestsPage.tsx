@@ -76,7 +76,7 @@ export function AdminRequestsPage() {
           <p className="mb-2 text-sm text-slate-600" aria-live="polite">
             Showing {visible.length} request{visible.length === 1 ? '' : 's'}
           </p>
-          <RequestTable requests={visible} showRequester />
+          <RequestTable requests={visible} showRequester sortable />
         </>
       )}
     </>

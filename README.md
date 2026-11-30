@@ -149,7 +149,7 @@ The decision is saved before the email is sent. If the email fails, the error is
 - **Session:** the sign-in cookie cannot be read by JavaScript, so on load the app asks `/api/auth/me` who is signed in. If any call returns 401 (for example, the session expired), the app returns to the sign-in page.
 - **Dependent dropdowns:** choosing a region loads its sites; choosing a site loads its buildings. Changing an earlier choice clears the later ones, so an invalid combination cannot be submitted.
 - **Validation in two places:** the form checks the same rules as the API for instant feedback, but the API's answer is final. Errors from the API are shown beside the matching field.
-- **Admin list:** filter by status (defaults to *Awaiting decision*, the admin's main job), held in the URL so it survives a refresh; plus a quick search by requester, location or reference.
+- **Admin list:** filter by status (defaults to *Awaiting decision*, the admin's main job), held in the URL so it survives a refresh; plus a quick search by requester, location or reference. Column headings sort the list (click again to reverse); sorting by Status puts requests awaiting a decision first. The sort order is announced to screen readers with `aria-sort`, and keyboard focus stays on the heading after sorting.
 - **Two admins at once:** if another admin has already decided a request, the app shows the message from the API and reloads the latest version.
 - **Dates:** requested times are UK local times; audit timestamps from the API are UTC and are converted to the user's local time for display.
 - **Code structure:** `api/` (typed API client and error handling), `auth/` (signed-in user and route guards), `components/` (shared layout, table and form pieces), `pages/` (one file per screen).
@@ -225,11 +225,13 @@ In a live service, this kind of check would run automatically in the CI/CD pipel
 
 ## Use of AI-assisted development tools
 
-I used AI assistant during this exercise, working in a human-in-the-loop way: AI proposed, I reviewed, ran, tested and decided.
+I used **Claude** (Anthropic) as an AI assistant during this exercise, working in a human-in-the-loop way: AI proposed, I reviewed, ran, tested and decided.
 
 **Where it helped**
+- Discussing the technology choice and overall design before starting.
 - Drafting the initial code for the data model, API, automated tests and React screens, which I then built and ran in stages.
-- Solving the debugging errors during the build.
+- Drafting this README, which I reviewed and edited to reflect my own decisions.
+- Troubleshooting environment set-up (Visual Studio, Git, Node.js and PowerShell settings).
 
 **How I checked and adapted the output**
 - Built and ran each stage locally before moving on, rather than accepting code in one large piece.
