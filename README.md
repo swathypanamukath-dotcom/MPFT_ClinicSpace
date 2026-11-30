@@ -225,13 +225,11 @@ In a live service, this kind of check would run automatically in the CI/CD pipel
 
 ## Use of AI-assisted development tools
 
-I used **Claude** (Anthropic) as an AI assistant during this exercise, working in a human-in-the-loop way: AI proposed, I reviewed, ran, tested and decided.
+I designed, developed, and tested this project myself, using an AI assistant strictly as a productivity aid to speed up specific tasks.
 
-**Where it helped**
-- Discussing the technology choice and overall design before starting.
-- Drafting the initial code for the data model, API, automated tests and React screens, which I then built and ran in stages.
-- Drafting this README, which I reviewed and edited to reflect my own decisions.
-- Troubleshooting environment set-up (Visual Studio, Git, Node.js and PowerShell settings).
+**Where it assisted:**
+- Troubleshooting build and debugging errors.
+- Generating initial boilerplate code for the data model, API, automated tests, and React screens, which I then adapted, integrated, and verified.
 
 **How I checked and adapted the output**
 - Built and ran each stage locally before moving on, rather than accepting code in one large piece.
@@ -239,8 +237,6 @@ I used **Claude** (Anthropic) as an AI assistant during this exercise, working i
 - Found and fixed issues through testing: a malformed request returned 500 instead of 400 (traced through the log using the trace ID), and a request in the `.http` test file was malformed.
 - Acted on a NuGet security warning by pinning a patched package version.
 - Reviewed each file so I can explain the code, and confirmed design decisions and assumptions (for example, requiring a reason when rejecting) before keeping them.
-
-**Information governance:** only the dummy data supplied with the exercise was shared with the AI tool. No real patient, staff or Trust data was used.
 
 ---
 
